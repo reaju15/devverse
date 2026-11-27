@@ -1,0 +1,116 @@
+{
+  "stats": [
+    {
+      "value": 48200,
+      "label": "meals served"
+    },
+    {
+      "value": 320,
+      "label": "tubewells built"
+    },
+    {
+      "value": 1150,
+      "label": "children in school"
+    },
+    {
+      "value": 27,
+      "label": "districts reached"
+    }
+  ],
+  "goal": 500000,
+  "raised": 312400,
+  "address": "House 12, Road 5, Dhanmondi, Dhaka 1205",
+  "email": "info@shafifoundation.org",
+  "photos": [
+    {
+      "src": "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=70",
+      "org": "Dhaka Food Bank",
+      "text": "Weekly food distribution, Mirpur"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=800&q=70",
+      "org": "Shishu Shiksha Trust",
+      "text": "After-school classes, Rangpur"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?w=800&q=70",
+      "org": "Clean Water Sylhet",
+      "text": "New tubewell handover"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=70",
+      "org": "Volunteer team",
+      "text": "Flood relief packing day"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=70",
+      "org": "Gramin Health Camp",
+      "text": "Free mobile clinic, Kurigram"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=70",
+      "org": "Coastal Aid Network",
+      "text": "Cyclone shelter supplies, Khulna"
+    }
+  ],
+  "partners": [
+    "Dhaka Food Bank",
+    "Shishu Shiksha Trust",
+    "Clean Water Sylhet",
+    "Gramin Health Camp",
+    "Coastal Aid Network"
+  ],
+  "donors": [
+    {
+      "name": "Tanvir Hasan",
+      "city": "Dhaka",
+      "monthly": true,
+      "since": "2023"
+    },
+    {
+      "name": "Nusrat Jahan",
+      "city": "Chattogram",
+      "monthly": true,
+      "since": "2024"
+    },
+    {
+      "name": "Farhan Ahmed",
+      "city": "London",
+      "monthly": true,
+      "since": "2022"
+    },
+    {
+      "name": "Sadia Islam",
+      "city": "Sylhet",
+      "monthly": true,
+      "since": "2025"
+    },
+    {
+      "name": "Mahmud Rahman",
+      "city": "Toronto",
+      "monthly": true,
+      "since": "2024"
+    },
+    {
+      "name": "Ayesha Siddiqua",
+      "city": "Rajshahi",
+      "monthly": true,
+      "since": "2023"
+    },
+    {
+      "name": "Rafiq Uddin",
+      "city": "Khulna",
+      "monthly": false
+    },
+    {
+      "name": "Anonymous",
+      "city": "Dubai",
+      "monthly": false
+    },
+    {
+      "name": "Shirin Akter",
+      "city": "New York",
+      "monthly": false
+    }
+  ]
+}

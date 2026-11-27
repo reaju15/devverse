@@ -115,12 +115,7 @@ footer b{color:#fff}
     <a href="#donate" class="btn btn-red">Donate now</a>
     <a href="#work" class="btn btn-ghost">See our work</a>
   </div>
-  <div class="stats">
-    <div class="stat"><b data-count="48200">0</b>meals served</div>
-    <div class="stat"><b data-count="320">0</b>tubewells built</div>
-    <div class="stat"><b data-count="1150">0</b>children in school</div>
-    <div class="stat"><b data-count="27">0</b>districts reached</div>
-  </div>
+  <div class="stats" id="stats"></div>
 </div></header>
 
 <section id="mission"><div class="wrap">
@@ -186,7 +181,7 @@ footer b{color:#fff}
     <div class="impact">
       <h3>This month's goal</h3>
       <div class="progress"><div id="bar" style="width:0"></div></div>
-      <p><b id="raised">৳0</b> raised of ৳500,000</p>
+      <p><b id="raised">৳0</b> raised of <span id="goal">৳500,000</span></p>
       <ul style="margin-top:14px">
         <li><b>৳500</b>feeds a family of five for a week</li>
         <li><b>৳1,000</b>buys a school kit for one child</li>
@@ -198,36 +193,15 @@ footer b{color:#fff}
 </div></section>
 
 <footer><div class="wrap">
-  <div><b>Shafi Foundation</b><br>House 12, Road 5, Dhanmondi, Dhaka 1205<br>info@shafifoundation.org</div>
+  <div><b>Shafi Foundation</b><br><span id="addr">House 12, Road 5, Dhanmondi, Dhaka 1205</span><br><a id="mail" href="mailto:info@shafifoundation.org">info@shafifoundation.org</a></div>
   <div>© <span id="yr"></span> Shafi Foundation. All donations go to programs in Bangladesh.</div>
 </div></footer>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== Edit these lists to update the site ===== */
-const PHOTOS = [
-  {src:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=70", org:"Dhaka Food Bank", text:"Weekly food distribution, Mirpur"},
-  {src:"https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=800&q=70", org:"Shishu Shiksha Trust", text:"After-school classes, Rangpur"},
-  {src:"https://images.unsplash.com/photo-1541252260730-0412e8e2108e?w=800&q=70", org:"Clean Water Sylhet", text:"New tubewell handover"},
-  {src:"https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=70", org:"Volunteer team", text:"Flood relief packing day"},
-  {src:"https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=70", org:"Gramin Health Camp", text:"Free mobile clinic, Kurigram"},
-  {src:"https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=70", org:"Coastal Aid Network", text:"Cyclone shelter supplies, Khulna"}
-];
-const PARTNERS = ["Dhaka Food Bank","Shishu Shiksha Trust","Clean Water Sylhet","Gramin Health Camp","Coastal Aid Network"];
-const DONORS = [
-  {name:"Tanvir Hasan",city:"Dhaka",monthly:true,since:"2023"},
-  {name:"Nusrat Jahan",city:"Chattogram",monthly:true,since:"2024"},
-  {name:"Farhan Ahmed",city:"London",monthly:true,since:"2022"},
-  {name:"Sadia Islam",city:"Sylhet",monthly:true,since:"2025"},
-  {name:"Mahmud Rahman",city:"Toronto",monthly:true,since:"2024"},
-  {name:"Ayesha Siddiqua",city:"Rajshahi",monthly:true,since:"2023"},
-  {name:"Rafiq Uddin",city:"Khulna",monthly:false},
-  {name:"Anonymous",city:"Dubai",monthly:false},
-  {name:"Shirin Akter",city:"New York",monthly:false},
-];
-const GOAL = 500000, RAISED = 312400;
-/* =============================================== */
+/* Site content lives in data.json — edit it from admin.html */
+let DATA = {stats:[],photos:[],partners:[],donors:[],goal:500000,raised:0};
 
 const $ = s => document.querySelector(s);
 const store = {get(){try{return JSON.parse(localStorage.getItem('sf_donors'))||[]}catch(e){return[]}},
@@ -235,12 +209,14 @@ const store = {get(){try{return JSON.parse(localStorage.getItem('sf_donors'))||[
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colors = ["#006a4e","#f42a41","#0e7490","#7c3aed","#c2410c","#15803d"];
 
-$('#gallery').innerHTML = PHOTOS.map(p=>`<figure class="ph"><img loading="lazy" src="${p.src}" alt="${esc(p.text)}" onerror="this.remove()"><figcaption><b>${esc(p.org)}</b><span>${esc(p.text)}</span></figcaption></figure>`).join('');
-$('#partners').innerHTML = PARTNERS.map(p=>`<span>${esc(p)}</span>`).join('');
+function renderGallery(){
+$('#gallery').innerHTML = DATA.photos.map(p=>`<figure class="ph"><img loading="lazy" src="${p.src}" alt="${esc(p.text)}" onerror="this.remove()"><figcaption><b>${esc(p.org)}</b><span>${esc(p.text)}</span></figcaption></figure>`).join('');
+$('#partners').innerHTML = DATA.partners.map(p=>`<span>${esc(p)}</span>`).join('');
+}
 
 let filter='monthly';
 function renderDonors(){
-  const list=[...store.get(),...DONORS].filter(d=>filter==='all'||d.monthly);
+  const list=[...store.get(),...DATA.donors].filter(d=>filter==='all'||d.monthly);
   $('#donorList').innerHTML=list.map((d,i)=>{
     const init=d.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
     return `<div class="donor"><div class="av" style="background:${colors[i%colors.length]}">${esc(init)}</div>
@@ -248,7 +224,6 @@ function renderDonors(){
       ${d.isNew?'<span class="badge new">New</span>':d.monthly?'<span class="badge">Monthly</span>':''}</div>`}).join('');
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;renderDonors()});
-renderDonors();
 
 // donate form
 const amount=$('#amount');
@@ -257,8 +232,8 @@ document.querySelectorAll('.amt').forEach(b=>b.onclick=()=>{document.querySelect
 amount.oninput=()=>{document.querySelectorAll('.amt').forEach(x=>x.classList.toggle('on',x.dataset.v===amount.value));updateBtn()};
 document.querySelectorAll('[name=freq]').forEach(r=>r.onchange=updateBtn);
 
-let raised=RAISED;
-function setProgress(){$('#bar').style.width=Math.min(100,raised/GOAL*100)+'%';$('#raised').textContent='৳'+raised.toLocaleString()}
+let raised=0;
+function setProgress(){$('#bar').style.width=Math.min(100,raised/DATA.goal*100)+'%';$('#raised').textContent='৳'+raised.toLocaleString()}
 
 $('#donateForm').onsubmit=e=>{
   e.preventDefault();
@@ -282,7 +257,15 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
   const end=+en.target.dataset.count,t0=performance.now();
   (function step(t){const p=Math.min(1,(t-t0)/1400);en.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString()+(p===1&&end>1000?'+':'');if(p<1)requestAnimationFrame(step)})(t0);
 }),{threshold:.4});
-document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));io.observe($('#bar'));
+function renderAll(){
+  $('#stats').innerHTML=(DATA.stats||[]).map(x=>`<div class="stat"><b data-count="${+x.value||0}">0</b>${esc(x.label)}</div>`).join('');
+  document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+  raised=+DATA.raised||0;$('#goal').textContent='৳'+(+DATA.goal).toLocaleString();
+  if(DATA.address)$('#addr').textContent=DATA.address;
+  if(DATA.email){$('#mail').textContent=DATA.email;$('#mail').href='mailto:'+DATA.email}
+  renderGallery();renderDonors();io.observe($('#bar'));
+}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=Object.assign(DATA,d);renderAll()}).catch(()=>renderAll());
 $('#yr').textContent=new Date().getFullYear();
 </script>
 </body>
