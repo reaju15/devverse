@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static-assets deployment for the Shafi Foundation site.
+  "name": "shafifoundation",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./charity",
+    "not_found_handling": "404-page"
+  }
+}
