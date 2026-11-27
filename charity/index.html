@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hope for Bangladesh</title>
-<meta name="description" content="Hope for Bangladesh — food, clean water, education and healthcare for families in need across Bangladesh.">
+<title>Shafi Foundation</title>
+<meta name="description" content="Shafi Foundation — food, clean water, education and healthcare for families in need across Bangladesh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ footer b{color:#fff}
 <body>
 
 <nav><div class="wrap">
-  <a href="#" class="logo"><i></i>Hope for Bangladesh</a>
+  <a href="#" class="logo"><i></i>Shafi Foundation</a>
   <div class="links">
     <a href="#mission">Mission</a><a href="#work">Our Work</a><a href="#donors">Donors</a>
     <a href="#donate" class="btn btn-red">Donate</a>
@@ -198,8 +198,8 @@ footer b{color:#fff}
 </div></section>
 
 <footer><div class="wrap">
-  <div><b>Hope for Bangladesh</b><br>House 12, Road 5, Dhanmondi, Dhaka 1205<br>info@hopeforbangladesh.org</div>
-  <div>© <span id="yr"></span> Hope for Bangladesh. All donations go to programs in Bangladesh.</div>
+  <div><b>Shafi Foundation</b><br>House 12, Road 5, Dhanmondi, Dhaka 1205<br>info@shafifoundation.org</div>
+  <div>© <span id="yr"></span> Shafi Foundation. All donations go to programs in Bangladesh.</div>
 </div></footer>
 
 <div class="toast" id="toast"></div>
@@ -230,8 +230,8 @@ const GOAL = 500000, RAISED = 312400;
 /* =============================================== */
 
 const $ = s => document.querySelector(s);
-const store = {get(){try{return JSON.parse(localStorage.getItem('hfb_donors'))||[]}catch(e){return[]}},
-               set(v){try{localStorage.setItem('hfb_donors',JSON.stringify(v))}catch(e){}}};
+const store = {get(){try{return JSON.parse(localStorage.getItem('sf_donors'))||[]}catch(e){return[]}},
+               set(v){try{localStorage.setItem('sf_donors',JSON.stringify(v))}catch(e){}}};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colors = ["#006a4e","#f42a41","#0e7490","#7c3aed","#c2410c","#15803d"];
 
