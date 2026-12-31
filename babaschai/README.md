@@ -1,4 +1,4 @@
-# Baba's Chai CT online store
+# Baba's Chai online store
 
 A static, search-friendly store for chai packet mix. A small Node script writes
 the pages; there are no dependencies to install.

@@ -273,7 +273,7 @@ export function layout(c, page) {
 
   const graph = [];
   if (page.file === 'index.html') graph.push(
-    { '@type': 'Organization', name: c.brand, url: 'index.html', logo: 'og.png', sameAs: [`https://www.instagram.com/${c.instagram}/`], ...(c.email && { email: c.email }) },
+    { '@type': 'Organization', name: c.brand, url: 'index.html', logo: 'logo.png', sameAs: [`https://www.instagram.com/${c.instagram}/`], ...(c.email && { email: c.email }) },
     { '@type': 'WebSite', name: c.brand, url: 'index.html' });
   if (page.crumb) graph.push({
     '@type': 'BreadcrumbList',
@@ -308,9 +308,9 @@ ${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hre
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffb800">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/yatra-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 ${graph.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': absolute(graph) })}</script>` : ''}
 </head>
@@ -318,7 +318,7 @@ ${graph.length ? `<script type="application/ld+json">${json({ '@context': 'https
 <a class="skip" href="#main">Skip to content</a>
 ${c.draft ? `<div class="notice"><p>Preview site. The packet artwork and directions are samples.${c.checkout === 'stripe' ? ' Card payments are in test mode, so orders placed here will not ship.' : ''}</p></div>` : ''}
 <header>
-  <a class="logo" href="index.html">${esc(c.brand)}</a>
+  <a class="logo" href="index.html"><img src="logo.png" width="849" height="452" alt="${esc(c.brand)}"></a>
   <nav aria-label="Main">${link('index.html#shop', 'Shop')}${link('how-to-make-chai.html', 'Make chai')}${link('faq.html', 'Questions')}</nav>
   <button class="btn ink" type="button" id="cart-open">Cart (<span id="cart-count">0</span>)</button>
 </header>

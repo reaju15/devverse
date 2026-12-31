@@ -8,7 +8,7 @@ export default {
   // true: pages carry a preview notice and are hidden from search engines.
   draft: true,
 
-  brand: "Baba's Chai CT", // CONFIRM (inferred from the Instagram handle)
+  brand: "Baba's Chai",
   siteUrl: 'https://babaschaict.com', // no trailing slash
   email: null, // customer-facing address
   instagram: 'babaschaict',
@@ -21,7 +21,7 @@ export default {
   shipping: {
     flat: 800,
     freeOver: 4000, // this amount or more; null for no free shipping
-    dispatch: null, // e.g. '2 business days'
+    dispatch: 'a few days',
     returns: null, // one or two sentences
   },
 
