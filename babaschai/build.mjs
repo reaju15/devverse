@@ -15,7 +15,7 @@ export async function build(c, out) {
   const write = (name, text) => writeFile(new URL(name, out), text);
   for (const page of all) await write(page.file, layout(c, page));
   await write('favicon.svg', favicon);
-  for (const f of ['styles.css', 'cart.js', 'fonts', 'logo.png', 'og.png', 'product.png'])
+  for (const f of ['styles.css', 'cart.js', 'fonts', 'logo.png', 'og.jpg', 'product.jpg', 'media'])
     await cp(new URL(`src/${f}`, import.meta.url), new URL(f, out), { recursive: true });
 
   await write('_headers', `/*

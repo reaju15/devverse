@@ -12,8 +12,8 @@ npm test          # checkout rules, links, metadata, structured data
 
 1. Open `site.config.mjs`. Check every line marked `CONFIRM` and fill in each `null`.
    Copy ingredients and allergens exactly from the label.
-2. Replace the drawings with product photos: `src/product.png` (used in search
-   results), `src/og.png` (link previews) and the `packetFan` and `hero` art in `src/pages.mjs`.
+2. The photos in `src/media/` and `src/product.jpg` are stills from the client's promotional
+   video. Swap in full-size product photos under the same names when they arrive.
 3. Set `draft: false`. This removes the preview notice, allows indexing and writes
    the sitemap. The build stops if a required fact is still missing.
 4. Host it on Cloudflare Pages: connect this repository, then set the root directory to

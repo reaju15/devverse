@@ -144,6 +144,17 @@ if (picker) {
   show();
 }
 
+// The film plays by itself unless the visitor prefers less motion, and can always be stopped.
+const film = $('film');
+if (film) {
+  const toggle = $('film-toggle');
+  const label = () => { toggle.textContent = film.paused ? 'Play video' : 'Pause video'; };
+  film.addEventListener('play', label);
+  film.addEventListener('pause', label);
+  toggle.onclick = () => { if (film.paused) film.play().catch(label); else film.pause(); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(label);
+}
+
 // Stripe sends paid customers here; anyone else opening the page keeps their cart.
 if (document.body.dataset.page === 'thank-you' && new URLSearchParams(location.search).has('session_id')) save({});
 

@@ -1,15 +1,18 @@
-import { hero, packetFan, step } from './art.mjs';
 import { allPacks, money, packName } from './lib.mjs';
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const head = (title, text) => `<div class="head"><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div>`;
+const photo = (name, alt, height = 540) =>
+  `<img src="media/${name}.jpg" width="720" height="${height}" alt="${alt}" loading="lazy">`;
+const stepPhotos = [['brew', 'Chai at a rolling boil in a glass kettle'], ['pour', 'Chai being poured into a painted copper cup'], ['cup', 'A cup of milky chai, seen from above']];
 const stepList = (p) =>
-  `<ol class="steps">${p.steps.map(([t, d], i) => `<li>${step[i % 3]}<h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`;
+  `<ol class="steps">${p.steps.map(([t, d], i) => `<li>${photo(...stepPhotos[i])}<h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`;
 const productUrl = (p, sku) => `${p.slug}.html${sku ? `?pack=${sku}` : ''}`;
-const perCup = (pack) => `${money(Math.round(pack.price / pack.packets))} a cup`;
-const ask = (c) => `Not listed yet. Message us on <a href="https://www.instagram.com/${c.instagram}/">Instagram</a> before you order.`;
+const each = (pack) => `${money(Math.round(pack.price / pack.packets))} a packet`;
+const packAlt = 'Clear packets of loose chai blend with the Baba&#39;s Chai label';
+const ask = (c) => `Not listed yet. ${contact(c)}`;
 
 const shippingText = (s) =>
   `Shipping is ${money(s.flat)} per order within the United States${s.freeOver === null ? '' : `, and free on orders of ${money(s.freeOver)} or more`}.`;
@@ -17,9 +20,11 @@ const shippingText = (s) =>
 function faqs(c) {
   const p = c.products[0];
   return [
-    ['What is a chai packet mix?', 'A single serving of chai sealed in its own packet. Each packet makes one cup, so there is nothing to measure or strain.'],
+    ['What is a chai packet mix?', 'A loose chai blend, already measured into its own packet. You brew it and strain it, like chai made from scratch, without measuring anything.'],
+    ['Is it instant?', 'No. The blend does not dissolve. Brew it in hot water, then strain it before you drink.'],
+    ['How many cups does a packet make?', p.cups ? esc(p.cups) : ask(c)],
     ['How do I make it?', p.steps.map(([, d]) => esc(d)).join(' ')],
-    ['Can I make iced chai with it?', 'Yes. Dissolve the packet in a small amount of hot water first, then pour it over ice and top up with cold milk or water. The mix will not dissolve well in cold liquid. The <a href="how-to-make-chai.html">chai guide</a> has the full method.'],
+    ['Can I make iced chai with it?', 'Yes. Brew it strong, strain it and let it cool, then pour it over ice and add cold milk. The <a href="how-to-make-chai.html">chai guide</a> has the full method.'],
     ['What is in it? Does it contain allergens?', p.ingredients ? `${esc(p.ingredients)} ${esc(p.allergens ?? '')}` : ask(c)],
     ['How much is shipping?', `${shippingText(c.shipping)} See <a href="shipping-returns.html">shipping and returns</a>.`],
     ['How do I pay?', c.checkout === 'stripe'
@@ -35,47 +40,50 @@ function home(c) {
   const cheapest = Math.min(...packs.map((x) => x.pack.price));
   return {
     file: 'index.html',
-    title: `Chai Packet Mix, Single-Serve Chai | ${c.brand}`,
-    description: `Buy single-serve chai packet mix online from ${c.brand}. Tear, pour and stir for a hot cup of chai at home, at work or on the road. Ships across the US.`,
+    title: `Chai Packet Mix, Ready to Brew | ${c.brand}`,
+    description: `Buy chai packet mix online from ${c.brand}. Loose chai blend measured into packets: brew, strain and pour. Boxes from ${money(cheapest)}, shipped across the US.`,
     body: `
 <div class="band sun hero"><div>
   <section>
-    <h1>Chai packet mix for a hot cup anywhere</h1>
-    <p>One packet makes one cup. Keep a few in the kitchen, your desk drawer or your bag.</p>
+    <h1>Chai packets, ready to brew</h1>
+    <p>Our loose chai blend, already measured. Empty a packet into the kettle, boil, strain and pour.</p>
     <a class="btn" href="#shop">Shop chai packets</a>
     <small>From ${money(cheapest)}${c.shipping.freeOver === null ? '' : `. Free US shipping on orders of ${money(c.shipping.freeOver)} or more.`}</small>
   </section>
-  ${hero('A chai packet being poured into a glass of milky chai')}
+  <div class="film">
+    <video id="film" src="media/chai.mp4" poster="media/poster.jpg" width="720" height="900" muted loop playsinline preload="metadata" aria-label="Packets of Baba&#39;s Chai, chai boiling in a glass kettle, and a cup being poured"></video>
+    <button type="button" id="film-toggle">Play video</button>
+  </div>
 </div></div>
 <section class="band">
-  ${head('Three steps to a cup')}
+  ${head('From packet to cup')}
   ${stepList(c.products[0])}
 </section>
 <section class="band dark" id="shop">
-  ${head('Pick your box', 'The same chai mix in both sizes. The big box costs less per cup.')}
+  ${head('Pick your box', 'The same chai blend in both sizes. The big box costs less per packet.')}
   <div class="packs">${packs.map(({ product, pack }) => `
-    <article class="pack">${packetFan(pack.packets)}<div>
+    <article class="pack">${photo(pack.photo, packAlt)}<div>
       <h3><a href="${productUrl(product, pack.sku)}">${esc(pack.name)}, ${pack.packets} packets</a></h3>
       <p>${esc(pack.note)}</p>
       <p class="price">${money(pack.price)}</p>
-      <p>${perCup(pack)}</p>
+      <p>${each(pack)}</p>
       ${product.inStock ? `<button class="btn" type="button" data-add="${pack.sku}">Add to cart</button>` : '<p><strong>Sold out</strong></p>'}
     </div></article>`).join('')}</div>
 </section>
 <section class="band"><div class="split">
-  <div class="head"><h2>Where a packet beats a pot</h2>
-    <p>Chai simmered on the stove needs a pan, a strainer and a quarter of an hour. A packet needs a mug and something hot.</p>
-    <p><a href="chai-packets-vs-tea-bags.html">Compare packets, tea bags and loose leaf</a></p></div>
+  <div class="head"><h2>Brewed chai, without the measuring</h2>
+    <p>Chai from scratch means getting the balance right every time. Each packet holds the whole blend, so every brew starts the same way.</p>
+    <p><a href="chai-packets-vs-tea-bags.html">Compare packets, tea bags and instant powder</a></p></div>
   <dl class="places">
-    <div><dt>At work</dt><dd>The office kettle is all the equipment you need.</dd></div>
-    <div><dt>In a dorm room</dt><dd>No stove, no pan to wash.</dd></div>
-    <div><dt>On the road</dt><dd>Sealed packets travel flat and need nothing but hot water.</dd></div>
-    <div><dt>When guests come</dt><dd>Everyone gets a fresh cup, made to their own strength.</dd></div>
+    <div><dt>At home</dt><dd>Brew it in a kettle or a pan, as strong as you like it.</dd></div>
+    <div><dt>At work</dt><dd>Keep a box by the kettle, with a small strainer.</dd></div>
+    <div><dt>Away from home</dt><dd>Flat packets slip into a bag more easily than a tin of tea.</dd></div>
+    <div><dt>As a gift</dt><dd>A box is an easy thing to bring to a chai drinker.</dd></div>
   </dl>
 </div></section>
 <section class="band blush"><div class="split">
   <div class="head"><h2>Questions before you order</h2><p><a href="faq.html">Open the full list on its own page</a></p></div>
-  ${faqList(faqs(c).slice(0, 4))}
+  ${faqList(faqs(c).slice(0, 6))}
 </div></section>
 <section class="band sun"><div class="split" style="align-items:center">
   <h2>See what we are brewing on Instagram</h2>
@@ -105,7 +113,7 @@ function productPage(c, p) {
         description: p.description,
         sku: k.sku,
         size: `${k.packets} packets`,
-        image: 'product.png',
+        image: 'product.jpg',
         offers: {
           '@type': 'Offer',
           url: productUrl(p, k.sku),
@@ -118,13 +126,13 @@ function productPage(c, p) {
     }],
     body: `
 <div class="band"><div class="product">
-  ${packetFan(12)}
+  <img src="product.jpg" width="1200" height="1200" alt="Packets of Baba&#39;s Chai around a cup of milky chai">
   <section>
     <h1>${esc(p.name)}</h1>
     <p>${esc(p.description)}</p>
     <div id="pack-price" aria-live="polite">${money(p.packs[0].price)}</div>
     <fieldset id="pack-picker"><legend>Box size</legend>
-      ${p.packs.map((k, i) => `<label><input type="radio" name="pack" value="${k.sku}"${i ? '' : ' checked'}>${esc(k.name)}, ${k.packets} packets<span>${perCup(k)}</span></label>`).join('')}
+      ${p.packs.map((k, i) => `<label><input type="radio" name="pack" value="${k.sku}"${i ? '' : ' checked'}>${esc(k.name)}, ${k.packets} packets<span>${each(k)}</span></label>`).join('')}
     </fieldset>
     ${p.inStock ? '<button class="btn" type="button" data-add="">Add to cart</button>' : '<p><strong>Sold out</strong></p>'}
     <p>${shippingText(c.shipping)}</p>
@@ -133,7 +141,7 @@ function productPage(c, p) {
 <section class="band blush">${head('How to make it')}${stepList(p)}</section>
 <section class="band"><div class="split">
   <h2>What is in the packet</h2>
-  <dl class="facts">${fact('Ingredients', p.ingredients)}${fact('Allergens', p.allergens)}${fact('Caffeine', p.caffeine)}</dl>
+  <dl class="facts">${fact('Cups per packet', p.cups)}${fact('Ingredients', p.ingredients)}${fact('Allergens', p.allergens)}${fact('Caffeine', p.caffeine)}</dl>
 </div></section>`,
   };
 }
@@ -143,11 +151,11 @@ const article = (h1, body, crumb, cta = true) => `
 <h1>${h1}</h1>${body}${cta ? '<p style="margin-top:20px"><a class="btn" href="index.html#shop">Shop chai packets</a></p>' : ''}</div></article>`;
 
 const iced = {
-  ingredients: ['1 packet of chai mix', '1/3 cup hot water', '1 cup ice', '2/3 cup cold milk or a milk alternative'],
+  ingredients: ['1 packet of chai blend', '1 cup water', 'Ice', '1/2 cup cold milk or a milk alternative', 'Sugar, if you like'],
   steps: [
-    'Empty the packet into a sturdy, heatproof glass and stir in the hot water until no powder is left.',
-    'Let it stand for two minutes so it melts less of the ice.',
-    'Add the ice, pour in the cold milk and stir.',
+    'Bring the water to a boil with the chai blend in it, then simmer for about five minutes so it brews strong.',
+    'Strain it into a heatproof jug. Stir in sugar now if you want it, while the chai is hot.',
+    'Let it cool, then pour it over a glass of ice and top up with the cold milk.',
   ],
 };
 const list = (tag, items) => `<${tag}>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
@@ -157,58 +165,58 @@ function chaiGuide(c) {
   return {
     file: 'how-to-make-chai.html',
     crumb: 'How to make chai',
-    title: `How to Make Chai From a Packet, Hot or Iced | ${c.brand}`,
-    description: 'How to make chai from a packet: a hot mug, an iced chai latte and a pot for guests, with fixes for chai that is too weak, too sweet or lumpy.',
+    title: `How to Brew Chai From a Packet, Hot or Iced | ${c.brand}`,
+    description: 'How to brew loose chai from a packet: hot chai, an iced chai latte and a stovetop pot with milk, with fixes for chai that is weak, bitter or gritty.',
     schema: [{
       '@type': 'Recipe',
       name: 'Iced chai latte from a packet',
-      image: 'og.png',
-      description: 'An iced chai latte made with one packet of chai mix, milk and ice.',
+      image: 'og.jpg',
+      description: 'An iced chai latte brewed from one packet of loose chai blend, with milk and ice.',
       author: { '@type': 'Organization', name: c.brand },
       recipeCategory: 'Drink',
       recipeYield: '1 glass',
       prepTime: 'PT5M',
-      totalTime: 'PT5M',
+      cookTime: 'PT10M',
+      totalTime: 'PT15M',
       recipeIngredient: iced.ingredients,
       recipeInstructions: iced.steps.map((text) => ({ '@type': 'HowToStep', text })),
     }],
-    body: article('How to make chai from a packet', `
-<p>Most packet chai goes wrong in one of two ways: too much liquid, or liquid that is not hot enough. Get those right and the rest is taste.</p>
+    body: article('How to brew chai from a packet', `
+<p>Our packets hold a loose blend, not an instant powder. Give it boiling water and a few minutes, then strain it.</p>
 <h2>Hot chai</h2>${list('ol', p.steps.map(([, d]) => d))}
-<p>Start with a smaller mug than you think you need. You can always add more liquid, but you cannot take it out.</p>
-<h2>Iced chai latte</h2><p>Makes one glass in about five minutes.</p>${list('ul', iced.ingredients)}${list('ol', iced.steps)}
-<h2>A pot for guests</h2><p>Use one packet per person. Warm the milk or water in a pan until it steams, take it off the heat, then whisk in the packets together. Whisking off the heat keeps milk from catching on the bottom.</p>
+<p>For a stronger cup, let it simmer for longer before you strain it.</p>
+<h2>On the stove, with milk</h2><p>Bring the water and the blend to a boil in a pan and simmer for a few minutes. Add milk, bring it back up to a gentle simmer, then strain. Watch the pan once the milk is in, because it boils over quickly.</p>
+<h2>Iced chai latte</h2><p>Makes one glass. Allow about 15 minutes, plus cooling.</p>${list('ul', iced.ingredients)}${list('ol', iced.steps)}
 <h2>Fixing a cup</h2>
-<ul><li><strong>Too weak:</strong> use less liquid next time, or add half of another packet.</li>
-<li><strong>Too sweet:</strong> add more hot water or milk, or stir the mix into plain brewed black tea.</li>
-<li><strong>Lumpy:</strong> stir the powder into a paste with a spoonful of hot water before you add the rest.</li>
-<li><strong>Not creamy enough:</strong> use hot milk instead of water.</li></ul>`, 'How to make chai'),
+<ul><li><strong>Too weak:</strong> simmer it for longer, or use less water next time.</li>
+<li><strong>Too bitter:</strong> strain it sooner, and add milk.</li>
+<li><strong>Gritty:</strong> use a finer strainer, or let the cup stand for a minute so the last of the blend settles.</li></ul>`, 'How to make chai'),
   };
 }
 
 const compare = (c) => ({
   file: 'chai-packets-vs-tea-bags.html',
-  crumb: 'Packets, tea bags or loose leaf',
-  title: `Chai Packets vs Tea Bags vs Loose Leaf | ${c.brand}`,
-  description: 'Chai packet mix, chai tea bags or loose leaf masala chai? Compare time, equipment and control over the cup, and see which one suits you.',
-  body: article('Chai packets, tea bags or loose leaf?', `
-<p>Choose packets for speed, tea bags for a lighter cup, and loose leaf when you have time to stand at the stove. All three are chai, and plenty of kitchens keep more than one.</p>
-<div class="wide"><table><thead><tr><th></th><th>Packet mix</th><th>Tea bags</th><th>Loose leaf</th></tr></thead><tbody>
-<tr><th scope="row">Time</th><td>About 2 minutes</td><td>About 5 minutes</td><td>10 to 15 minutes</td></tr>
-<tr><th scope="row">You need</th><td>A mug and a spoon</td><td>A mug</td><td>A pan and a strainer</td></tr>
-<tr><th scope="row">Cup</th><td>Full, no steeping</td><td>Lighter</td><td>Strongest</td></tr>
-<tr><th scope="row">You control</th><td>Strength</td><td>Strength, milk, sugar</td><td>Everything</td></tr></tbody></table></div>
+  crumb: 'Packets, tea bags or instant',
+  title: `Chai Packets vs Tea Bags vs Instant Powder | ${c.brand}`,
+  description: 'Loose chai packets, chai tea bags or instant chai powder? Compare time, equipment and control over the cup, and see which one suits you.',
+  body: article('Chai packets, tea bags or instant powder?', `
+<p>Choose loose chai packets for a full, brewed cup, tea bags when you only have a mug, and instant powder when you have no time at all.</p>
+<div class="wide"><table><thead><tr><th></th><th>Loose packets</th><th>Tea bags</th><th>Instant powder</th></tr></thead><tbody>
+<tr><th scope="row">Time</th><td>About 10 minutes</td><td>About 5 minutes</td><td>About 1 minute</td></tr>
+<tr><th scope="row">You need</th><td>A kettle or pan, and a strainer</td><td>A mug</td><td>A mug and a spoon</td></tr>
+<tr><th scope="row">Cup</th><td>Full and brewed</td><td>Lighter</td><td>Often sweet and creamy</td></tr>
+<tr><th scope="row">You control</th><td>Strength, milk, sugar</td><td>Strength, milk, sugar</td><td>Amount of water</td></tr></tbody></table></div>
 <h2>What does chai mean?</h2><p>Chai is the word for tea in Hindi, Urdu and many other languages. The spiced, milky drink that English speakers call chai is masala chai: black tea simmered with milk, sugar and spices such as cardamom and ginger.</p>
-<h2>When packets make sense</h2><p>Packets win when you are away from a stove, making a single cup, or short of time. The trade is control, because the balance of tea and sweetness is set for you.</p>
-<h2>When to brew from loose leaf</h2><p>If you like to change the spices, or you are making chai for a full table, simmering it yourself is worth the washing up.</p>
-<p>Going with packets? Read <a href="how-to-make-chai.html">how to make chai from a packet</a>.</p>`, 'Packets, tea bags or loose leaf'),
+<h2>Why loose chai tastes fuller</h2><p>Loose tea has room to move in boiling water, and you can simmer it for as long as you like. A bag holds the tea in a small space, so the cup is usually lighter.</p>
+<h2>What the packet does for you</h2><p>Making chai loose usually means keeping the ingredients and measuring them each time. In a packet the blend is already measured, so you only add water and heat.</p>
+<p>Ready to brew? Read <a href="how-to-make-chai.html">how to brew chai from a packet</a>.</p>`, 'Packets, tea bags or instant'),
 });
 
 const faqPage = (c) => ({
   file: 'faq.html',
   crumb: 'Questions',
   title: `Chai Packet Questions: Making, Shipping, Paying | ${c.brand}`,
-  description: `Answers about ${c.brand} chai packet mix: how to make it hot or iced, what is in it, what shipping costs and how to pay.`,
+  description: `Answers about ${c.brand} chai packet mix: how to brew it hot or iced, what is in it, what shipping costs and how to pay.`,
   body: article('Questions about our chai packets', faqs(c).map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join(''), 'Questions'),
 });
 
@@ -244,7 +252,7 @@ const thanks = (c) => ({
   file: 'thank-you.html', page: 'thank-you', noindex: true,
   title: `Thank You | ${c.brand}`,
   description: 'Order received.',
-  body: `<div class="band sun"><div class="prose"><h1>Thank you for your order</h1><p>Your payment confirmation shows what you bought. Questions? ${contact(c)}</p><p><a class="btn" href="how-to-make-chai.html">Learn how to make it</a></p></div></div>`,
+  body: `<div class="band sun"><div class="prose"><h1>Thank you for your order</h1><p>Your payment confirmation shows what you bought. Questions? ${contact(c)}</p><p><a class="btn" href="how-to-make-chai.html">Learn how to brew it</a></p></div></div>`,
 });
 const notFound = (c) => ({
   file: '404.html', noindex: true, base: true,
@@ -304,7 +312,7 @@ ${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hre
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${abs(page.file)}">
-<meta property="og:image" content="${abs('og.png')}">
+<meta property="og:image" content="${abs('og.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -316,7 +324,7 @@ ${graph.length ? `<script type="application/ld+json">${json({ '@context': 'https
 </head>
 <body data-page="${page.page ?? ''}">
 <a class="skip" href="#main">Skip to content</a>
-${c.draft ? `<div class="notice"><p>Preview site. The packet artwork and directions are samples.${c.checkout === 'stripe' ? ' Card payments are in test mode, so orders placed here will not ship.' : ''}</p></div>` : ''}
+${c.draft ? `<div class="notice"><p>Preview site. Brewing directions are still being confirmed.${c.checkout === 'stripe' ? ' Card payments are in test mode, so orders placed here will not ship.' : ''}</p></div>` : ''}
 <header>
   <a class="logo" href="index.html"><img src="logo.png" width="849" height="452" alt="${esc(c.brand)}"></a>
   <nav aria-label="Main">${link('index.html#shop', 'Shop')}${link('how-to-make-chai.html', 'Make chai')}${link('faq.html', 'Questions')}</nav>
@@ -324,7 +332,7 @@ ${c.draft ? `<div class="notice"><p>Preview site. The packet artwork and directi
 </header>
 <main id="main">${page.body}</main>
 <footer>
-  <div><a class="logo" href="index.html">${esc(c.brand)}</a><p>Single-serve chai packets, ordered online.</p><p>${contact(c)}</p></div>
+  <div><a class="logo" href="index.html">${esc(c.brand)}</a><p>Loose chai blend in packets, ready to brew.</p><p>${contact(c)}</p></div>
   <ul>${c.products.map((p) => item(`${p.slug}.html`, esc(p.name))).join('')}${item('how-to-make-chai.html', 'How to make chai')}${item('chai-packets-vs-tea-bags.html', 'Packets or tea bags')}</ul>
   <ul>${item('faq.html', 'Questions')}${item('shipping-returns.html', 'Shipping and returns')}${item('privacy.html', 'Privacy')}</ul>
 </footer>

@@ -13,6 +13,6 @@ export const missingFacts = (config) => {
   const missing = ['siteUrl', 'email'].filter((k) => !config[k]);
   for (const k of ['dispatch', 'returns']) if (!config.shipping[k]) missing.push(`shipping.${k}`);
   for (const p of config.products)
-    for (const k of ['ingredients', 'allergens', 'caffeine']) if (!p[k]) missing.push(`${p.slug}: ${k}`);
+    for (const k of ['cups', 'ingredients', 'allergens', 'caffeine']) if (!p[k]) missing.push(`${p.slug}: ${k}`);
   return missing;
 };

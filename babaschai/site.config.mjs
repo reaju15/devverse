@@ -10,7 +10,7 @@ export default {
 
   brand: "Baba's Chai",
   siteUrl: 'https://babaschaict.com', // no trailing slash
-  email: null, // customer-facing address
+  email: 'babaschaict@gmail.com',
   instagram: 'babaschaict',
 
   // 'instagram': the cart copies the order and opens a DM. No setup needed.
@@ -22,7 +22,7 @@ export default {
     flat: 800,
     freeOver: 4000, // this amount or more; null for no free shipping
     dispatch: 'a few days',
-    returns: null, // one or two sentences
+    returns: "Food items can't be returned. If your order arrives damaged or wrong, contact us within 7 days for a replacement or refund.",
   },
 
   products: [
@@ -30,19 +30,20 @@ export default {
       slug: 'chai-packet-mix',
       name: 'Chai packet mix',
       description:
-        'Single-serve chai mix in individual packets. Tear one open, stir it into a hot mug and drink.', // CONFIRM
-      steps: [ // CONFIRM against the directions on the packet
-        ['Tear', 'Open one packet and tip it into your mug.'],
-        ['Pour', 'Add hot water or hot milk, whichever you like.'],
-        ['Stir', 'Stir until the mix has dissolved, then drink it hot.'],
+        'Loose chai blend, already measured into individual packets. Brew a packet in a kettle or pan, strain it into your cup and add milk if you like.',
+      steps: [ // CONFIRM against the client's directions: water, time, milk
+        ['Brew', 'Empty a packet into a kettle or pan of water and bring it to a boil.'],
+        ['Strain', 'Pour the chai through a strainer into your cup.'],
+        ['Enjoy', 'Add milk and sugar if you like, and drink it hot.'],
       ],
+      cups: null, // cups one packet makes, e.g. 'One packet makes 2 cups.'
       ingredients: null, // exactly as printed on the label
       allergens: null, // exactly as printed on the label
       caffeine: null, // e.g. 'Contains caffeine from black tea.'
       inStock: true,
       packs: [
-        { sku: 'chai-6', name: 'Small box', packets: 6, price: 800, note: 'A good size to try first' },
-        { sku: 'chai-12', name: 'Big box', packets: 12, price: 1000, note: 'Twice the chai for $2 more' },
+        { sku: 'chai-6', name: 'Small box', packets: 6, price: 800, photo: 'small-box', note: 'A good size to try first' },
+        { sku: 'chai-12', name: 'Big box', packets: 12, price: 1000, photo: 'big-box', note: 'Twice the chai for $2 more' },
       ],
     },
   ],
