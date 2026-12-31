@@ -258,9 +258,14 @@ export const pages = (c) => [
   faqPage(c), shippingPage(c), privacy(c), thanks(c), notFound(c),
 ];
 
+// Hosts serve about.html at /about, so every address we print leaves out .html.
+const clean = (path) => path.replace(/^index\.html/, '').replace(/\.html(?=$|[?#])/, '');
+const cleanLinks = (html) =>
+  html.replace(/href="([\w-]+\.html[^"]*)"/g, (_, href) => `href="${clean(href).replace(/^(?=#|$)/, './')}"`);
+
 export function layout(c, page) {
   const base = c.siteUrl ?? 'https://example.com'; // placeholder only while drafting
-  const abs = (path) => `${base}/${path === 'index.html' ? '' : path}`;
+  const abs = (path) => `${base}/${clean(path)}`;
   const absolute = (v, k) =>
     Array.isArray(v) ? v.map((x) => absolute(x, k))
       : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([key, x]) => [key, absolute(x, key)]))
@@ -285,7 +290,7 @@ export function layout(c, page) {
   const item = (file, text) => `<li>${link(file, text)}</li>`;
   const hidden = c.draft || page.noindex;
 
-  return `<!doctype html>
+  return cleanLinks(`<!doctype html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
@@ -342,5 +347,5 @@ ${c.draft ? '<div class="notice"><p>Preview site. The packet artwork and directi
 <script type="module" src="cart.js"></script>
 </body>
 </html>
-`;
+`);
 }

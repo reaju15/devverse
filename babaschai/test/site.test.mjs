@@ -55,10 +55,12 @@ test('pages have unique metadata, valid JSON-LD, working links and the right ind
       for (const [, json] of text.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>(.*?)<\/script>/g)) JSON.parse(json);
       const noindex = draft || ['404.html', 'thank-you.html'].includes(f);
       assert.equal(text.includes('content="noindex"'), noindex, f);
-      if (!draft) assert.equal(sitemap.includes(`https://shop.test/${f === 'index.html' ? '<' : f}`), !noindex, f);
+      if (!draft) assert.equal(sitemap.includes(`https://shop.test/${f === 'index.html' ? '' : f.replace('.html', '')}<`), !noindex, f);
       for (const [, href] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
         if (/^(https?:|mailto:|#)/.test(href)) continue;
-        assert.ok(files.includes(href.split(/[?#]/)[0].split('/')[0]), `${f} links to ${href}`);
+        const path = href.split(/[?#]/)[0].split('/')[0];
+        assert.ok(path === '.' || files.includes(path) || files.includes(`${path}.html`), `${f} links to ${href}`);
+        assert.ok(!path.endsWith('.html'), `${f} should use a clean link, not ${href}`);
       }
     }
     assert.equal(titles.size, html.length);

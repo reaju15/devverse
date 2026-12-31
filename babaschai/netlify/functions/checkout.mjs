@@ -13,8 +13,8 @@ export function sessionParams(config, items) {
 
   const params = new URLSearchParams({
     mode: 'payment',
-    success_url: `${config.siteUrl}/thank-you.html?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${config.siteUrl}/index.html#shop`,
+    success_url: `${config.siteUrl}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${config.siteUrl}/#shop`,
     'shipping_address_collection[allowed_countries][0]': 'US',
   });
   let subtotal = 0;

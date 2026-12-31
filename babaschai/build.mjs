@@ -18,10 +18,18 @@ export async function build(c, out) {
   for (const f of ['styles.css', 'cart.js', 'fonts', 'og.png', 'product.png'])
     await cp(new URL(`src/${f}`, import.meta.url), new URL(f, out), { recursive: true });
 
+  await write('_headers', `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+`);
+
   // Draft pages stay crawlable so that search engines can see their noindex tag.
   await write('robots.txt', `User-agent: *\nAllow: /\n${c.draft ? '' : `\nSitemap: ${c.siteUrl}/sitemap.xml\n`}`);
   if (!c.draft) {
-    const urls = all.filter((p) => !p.noindex).map((p) => `<url><loc>${c.siteUrl}/${p.file === 'index.html' ? '' : p.file}</loc></url>`);
+    const urls = all.filter((p) => !p.noindex).map((p) => `<url><loc>${c.siteUrl}/${p.file === 'index.html' ? '' : p.file.replace('.html', '')}</loc></url>`);
     await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   }
   return { count: all.length, missing };
