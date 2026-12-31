@@ -19,8 +19,8 @@ export default {
 
   // Amounts are in US cents.
   shipping: {
-    flat: 500, // CONFIRM
-    freeOver: 3500, // CONFIRM (null for no free shipping)
+    flat: 800,
+    freeOver: 4000, // this amount or more; null for no free shipping
     dispatch: null, // e.g. '2 business days'
     returns: null, // one or two sentences
   },
@@ -40,10 +40,9 @@ export default {
       allergens: null, // exactly as printed on the label
       caffeine: null, // e.g. 'Contains caffeine from black tea.'
       inStock: true,
-      packs: [ // CONFIRM sizes and prices
-        { sku: 'chai-10', packets: 10, price: 1299, note: 'Try it out' },
-        { sku: 'chai-20', packets: 20, price: 2299, note: 'About a month of weekday cups' },
-        { sku: 'chai-40', packets: 40, price: 3999, note: 'For a household or an office' },
+      packs: [
+        { sku: 'chai-6', name: 'Small box', packets: 6, price: 800, note: 'A good size to try first' },
+        { sku: 'chai-12', name: 'Big box', packets: 12, price: 1000, note: 'Twice the chai for $2 more' },
       ],
     },
   ],

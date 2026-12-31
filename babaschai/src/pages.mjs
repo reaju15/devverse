@@ -43,7 +43,7 @@ function home(c) {
     <h1>Chai packet mix for a hot cup anywhere</h1>
     <p>One packet makes one cup. Keep a few in the kitchen, your desk drawer or your bag.</p>
     <a class="btn" href="#shop">Shop chai packets</a>
-    <small>From ${money(cheapest)}${c.shipping.freeOver === null ? '' : `. Free US shipping over ${money(c.shipping.freeOver)}.`}</small>
+    <small>From ${money(cheapest)}${c.shipping.freeOver === null ? '' : `. Free US shipping on orders of ${money(c.shipping.freeOver)} or more.`}</small>
   </section>
   ${hero('A chai packet being poured into a glass of milky chai')}
 </div></div>
@@ -52,10 +52,10 @@ function home(c) {
   ${stepList(c.products[0])}
 </section>
 <section class="band dark" id="shop">
-  ${head('Pick your pack', 'The same chai mix in every pack. Bigger packs cost less per cup.')}
+  ${head('Pick your box', 'The same chai mix in both sizes. The big box costs less per cup.')}
   <div class="packs">${packs.map(({ product, pack }) => `
     <article class="pack">${packetFan(pack.packets)}<div>
-      <h3><a href="${productUrl(product, pack.sku)}">${pack.packets} chai packets</a></h3>
+      <h3><a href="${productUrl(product, pack.sku)}">${esc(pack.name)}, ${pack.packets} packets</a></h3>
       <p>${esc(pack.note)}</p>
       <p class="price">${money(pack.price)}</p>
       <p>${perCup(pack)}</p>
@@ -89,8 +89,8 @@ function productPage(c, p) {
   return {
     file: `${p.slug}.html`,
     crumb: p.name,
-    title: `Buy ${p.name} in Packs of ${p.packs.map((x) => x.packets).join(', ')} | ${c.brand}`,
-    description: `${p.description} Choose a pack from ${money(p.packs[0].price)} and order online from ${c.brand}.`,
+    title: `Buy ${p.name} in Boxes of ${p.packs.map((x) => x.packets).join(' or ')} | ${c.brand}`,
+    description: `${p.description} Boxes from ${money(p.packs[0].price)} and order online from ${c.brand}.`,
     schema: [{
       '@type': 'ProductGroup',
       name: `${c.brand} ${p.name}`,
@@ -118,13 +118,13 @@ function productPage(c, p) {
     }],
     body: `
 <div class="band"><div class="product">
-  ${packetFan(20)}
+  ${packetFan(12)}
   <section>
     <h1>${esc(p.name)}</h1>
     <p>${esc(p.description)}</p>
     <div id="pack-price" aria-live="polite">${money(p.packs[0].price)}</div>
-    <fieldset id="pack-picker"><legend>Pack size</legend>
-      ${p.packs.map((k, i) => `<label><input type="radio" name="pack" value="${k.sku}"${i ? '' : ' checked'}>${k.packets} packets<span>${perCup(k)}</span></label>`).join('')}
+    <fieldset id="pack-picker"><legend>Box size</legend>
+      ${p.packs.map((k, i) => `<label><input type="radio" name="pack" value="${k.sku}"${i ? '' : ' checked'}>${esc(k.name)}, ${k.packets} packets<span>${perCup(k)}</span></label>`).join('')}
     </fieldset>
     ${p.inStock ? '<button class="btn" type="button" data-add="">Add to cart</button>' : '<p><strong>Sold out</strong></p>'}
     <p>${shippingText(c.shipping)}</p>
@@ -311,7 +311,7 @@ ${graph.length ? `<script type="application/ld+json">${json({ '@context': 'https
 </head>
 <body data-page="${page.page ?? ''}">
 <a class="skip" href="#main">Skip to content</a>
-${c.draft ? '<div class="notice"><p>Preview site. Pack sizes, prices, shipping and packet artwork are samples, not the final range.</p></div>' : ''}
+${c.draft ? '<div class="notice"><p>Preview site. The packet artwork and directions are samples.</p></div>' : ''}
 <header>
   <a class="logo" href="index.html">${esc(c.brand)}</a>
   <nav aria-label="Main">${link('index.html#shop', 'Shop')}${link('how-to-make-chai.html', 'Make chai')}${link('faq.html', 'Questions')}</nav>

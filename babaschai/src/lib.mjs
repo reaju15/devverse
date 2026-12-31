@@ -1,6 +1,6 @@
 export const money = (cents) => `$${(cents / 100).toFixed(2)}`;
 
-export const packName = (product, pack) => `${product.name}, ${pack.packets} packets`;
+export const packName = (product, pack) => `${product.name}, ${pack.name.toLowerCase()} of ${pack.packets}`;
 
 export const allPacks = (config) =>
   config.products.flatMap((product) => product.packs.map((pack) => ({ product, pack })));

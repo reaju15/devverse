@@ -22,7 +22,7 @@ export const packet = () => `<svg viewBox="0 0 120 170" aria-hidden="true">${pac
 
 // A fan of packets; more of them for bigger packs.
 export const packetFan = (count) => {
-  const n = Math.min(7, Math.max(2, Math.round(count / 10) + 1));
+  const n = Math.min(7, Math.max(2, Math.round(count / 6) + 1));
   const items = Array.from({ length: n }, (_, i) => {
     const t = i - (n - 1) / 2;
     return `<g transform="translate(${190 + t * 36} ${48 + Math.abs(t) * 7}) rotate(${t * 7} 0 170) translate(-60 0)">${packetShape}</g>`;
