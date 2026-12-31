@@ -42,8 +42,8 @@ export default {
       caffeine: null, // e.g. 'Contains caffeine from black tea.'
       inStock: true,
       packs: [
-        { sku: 'chai-6', name: 'Small box', packets: 6, price: 800, photo: 'small-box', note: 'A good size to try first' },
-        { sku: 'chai-12', name: 'Big box', packets: 12, price: 1000, photo: 'big-box', note: 'Twice the chai for $2 more' },
+        { sku: 'chai-6', name: 'Small box', packets: 6, price: 800, note: 'A good size to try first' },
+        { sku: 'chai-12', name: 'Big box', packets: 12, price: 1000, note: 'Twice the chai for $2 more' },
       ],
     },
   ],

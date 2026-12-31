@@ -1,17 +1,16 @@
+import { packetFan, step } from './art.mjs';
 import { allPacks, money, packName } from './lib.mjs';
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const head = (title, text) => `<div class="head"><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div>`;
-const photo = (name, alt, height = 540) =>
-  `<img src="media/${name}.jpg" width="720" height="${height}" alt="${alt}" loading="lazy">`;
-const stepPhotos = [['brew', 'Chai at a rolling boil in a glass kettle'], ['pour', 'Chai being poured into a painted copper cup'], ['cup', 'A cup of milky chai, seen from above']];
 const stepList = (p) =>
-  `<ol class="steps">${p.steps.map(([t, d], i) => `<li>${photo(...stepPhotos[i])}<h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`;
+  `<ol class="steps">${p.steps.map(([t, d], i) => `<li>${step[i]}<h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`;
 const productUrl = (p, sku) => `${p.slug}.html${sku ? `?pack=${sku}` : ''}`;
 const each = (pack) => `${money(Math.round(pack.price / pack.packets))} a packet`;
-const packAlt = 'Clear packets of loose chai blend with the Baba&#39;s Chai label';
+const boxAlt = 'Green and black Baba&#39;s Chai boxes stacked beside a glass teapot with a steel infuser';
+const potNote = 'The glass teapot is not included.';
 const ask = (c) => `Not listed yet. ${contact(c)}`;
 
 const shippingText = (s) =>
@@ -62,7 +61,7 @@ function home(c) {
 <section class="band dark" id="shop">
   ${head('Pick your box', 'The same chai blend in both sizes. The big box costs less per packet.')}
   <div class="packs">${packs.map(({ product, pack }) => `
-    <article class="pack">${photo(pack.photo, packAlt)}<div>
+    <article class="pack">${packetFan(pack.packets)}<div>
       <h3><a href="${productUrl(product, pack.sku)}">${esc(pack.name)}, ${pack.packets} packets</a></h3>
       <p>${esc(pack.note)}</p>
       <p class="price">${money(pack.price)}</p>
@@ -73,7 +72,8 @@ function home(c) {
 <section class="band"><div class="split">
   <div class="head"><h2>Brewed chai, without the measuring</h2>
     <p>Chai from scratch means getting the balance right every time. Each packet holds the whole blend, so every brew starts the same way.</p>
-    <p><a href="chai-packets-vs-tea-bags.html">Compare packets, tea bags and instant powder</a></p></div>
+    <p><a href="chai-packets-vs-tea-bags.html">Compare packets, tea bags and instant powder</a></p>
+    <figure><img src="media/boxes.jpg" width="1200" height="900" alt="${boxAlt}" loading="lazy"><figcaption>${potNote}</figcaption></figure></div>
   <dl class="places">
     <div><dt>At home</dt><dd>Brew it in a kettle or a pan, as strong as you like it.</dd></div>
     <div><dt>At work</dt><dd>Keep a box by the kettle, with a small strainer.</dd></div>
@@ -126,7 +126,7 @@ function productPage(c, p) {
     }],
     body: `
 <div class="band"><div class="product">
-  <img src="product.jpg" width="1200" height="1200" alt="Packets of Baba&#39;s Chai around a cup of milky chai">
+  <figure><img src="product.jpg" width="1200" height="1200" alt="${boxAlt}"><figcaption>${potNote}</figcaption></figure>
   <section>
     <h1>${esc(p.name)}</h1>
     <p>${esc(p.description)}</p>

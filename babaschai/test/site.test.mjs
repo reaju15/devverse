@@ -13,7 +13,7 @@ const live = {
   products: [{
     slug: 'mix', name: 'Mix', description: 'A mix.', steps: [['Tear', 'Tear it.'], ['Pour', 'Pour it.'], ['Stir', 'Stir it.']],
     cups: 'Two.', ingredients: 'Tea', allergens: 'None', caffeine: 'Yes', inStock: true,
-    packs: [{ sku: 'a', name: 'Small', packets: 10, price: 1000, photo: 'big-box', note: '' }, { sku: 'b', name: 'Big', packets: 40, price: 4000, photo: 'big-box', note: '' }],
+    packs: [{ sku: 'a', name: 'Small', packets: 10, price: 1000, note: '' }, { sku: 'b', name: 'Big', packets: 40, price: 4000, note: '' }],
   }],
 };
 

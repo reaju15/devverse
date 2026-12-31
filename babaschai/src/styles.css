@@ -56,11 +56,11 @@ header .btn{min-height:44px;padding:6px 18px}
 
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .steps li{display:grid;gap:8px;align-content:start}
-.steps img{width:100%;border-radius:12px;margin-bottom:8px}
+.steps svg{width:150px}
 
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}
 .pack{background:var(--leaf);color:var(--ink);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.pack>img{width:100%}
+.pack>svg{background:var(--orange);width:100%;padding:16px 16px 8px}
 .pack>div{padding:22px;display:grid;gap:4px;align-content:start}
 .pack h3 a{text-decoration:none}.pack h3 a:hover{text-decoration:underline}
 .pack .price{font:34px/1.2 Baloo,system-ui,sans-serif;margin-top:8px}
@@ -78,7 +78,10 @@ header .btn{min-height:44px;padding:6px 18px}
 
 .crumbs{font-size:15px}
 .product{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.product>img{border-radius:12px;width:100%}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px}
+figcaption{font-size:15px;margin-top:8px}
+.split figure{margin-top:14px}
 .product section{display:grid;gap:18px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
 legend{font-weight:700;padding:0 0 8px}
@@ -121,6 +124,8 @@ footer p{margin-top:10px}
 @media(max-width:800px){
   .hero>div,.split,.product,.steps{grid-template-columns:1fr}
   .hero section{gap:16px}
+  .steps li{grid-template-columns:96px 1fr;column-gap:20px}
+  .steps svg{width:96px;grid-row:1/3}
   header{flex-wrap:wrap}
   .logo img{width:96px}
   header nav{order:3;width:100%;justify-content:space-between;gap:12px}
