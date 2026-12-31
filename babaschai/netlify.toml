@@ -1,8 +1,0 @@
-# In Netlify, set the base directory to "babaschai".
-[build]
-  command = "node build.mjs"
-  publish = "dist"
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"

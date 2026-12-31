@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { build } from '../build.mjs';
-import { sessionParams } from '../netlify/functions/checkout.mjs';
+import { createCheckout, sessionParams } from '../src/checkout.mjs';
 
 const live = {
   draft: false, brand: 'Test Chai', siteUrl: 'https://shop.test', email: 'hi@shop.test', instagram: 'test', checkout: 'stripe',
@@ -32,6 +32,28 @@ test('checkout rejects bad carts', () => {
     assert.equal(sessionParams(live, items), null);
   const soldOut = { ...live, products: [{ ...live.products[0], inStock: false }] };
   assert.equal(sessionParams(soldOut, [{ sku: 'a', qty: 1 }]), null);
+});
+const post = (config, key, body, send) =>
+  createCheckout(config, key, new Request('https://shop.test/api/checkout', { method: 'POST', body: JSON.stringify(body) }), send);
+const cart = { items: [{ sku: 'a', qty: 1 }] };
+
+test('checkout only runs with a key that matches the site state', async () => {
+  const never = () => assert.fail('Stripe must not be called');
+  assert.equal((await post(live, undefined, cart, never)).status, 503);
+  assert.equal((await post(live, 'rk_test_x', cart, never)).status, 503);
+  assert.equal((await post({ ...live, draft: true }, 'rk_live_x', cart, never)).status, 503);
+  assert.equal((await post({ ...live, checkout: 'instagram' }, 'rk_live_x', cart, never)).status, 503);
+  assert.equal((await post(live, 'rk_live_x', null, never)).status, 400);
+});
+test('checkout returns the Stripe page and hides Stripe errors', async () => {
+  let sent;
+  const ok = await post(live, 'rk_live_x', cart, async (url, init) => { sent = init; return Response.json({ url: 'https://checkout.stripe.com/x' }); });
+  assert.deepEqual(await ok.json(), { url: 'https://checkout.stripe.com/x' });
+  assert.equal(sent.headers['Stripe-Version'], '2026-12-16.endive');
+  assert.equal(sent.body.get('payment_intent_data[description]'), '1 x Mix, small of 10');
+  const bad = await post(live, 'rk_live_x', cart, async () => Response.json({ error: { message: 'secret detail' } }, { status: 401 }));
+  assert.equal(bad.status, 502);
+  assert.doesNotMatch(await bad.text(), /secret/);
 });
 test('a live build is refused while facts are missing', async () => {
   await assert.rejects(build({ ...live, email: null }, new URL('file:///nowhere/')), /email/);

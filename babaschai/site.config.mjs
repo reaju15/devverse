@@ -14,7 +14,7 @@ export default {
   instagram: 'babaschaict',
 
   // 'instagram': the cart copies the order and opens a DM. No setup needed.
-  // 'stripe': card payments. Needs STRIPE_SECRET_KEY in Netlify.
+  // 'stripe': card payments. Needs STRIPE_SECRET_KEY in Cloudflare Pages.
   checkout: 'instagram',
 
   // Amounts are in US cents.

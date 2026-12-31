@@ -25,8 +25,21 @@ npm test          # checkout rules, links, metadata, structured data
 
 - `checkout: 'instagram'` (default): the cart copies the order for the customer to
   paste into a direct message. No account is needed.
-- `checkout: 'stripe'`: card payments through Stripe Checkout. The payment function is
-  written for Netlify and must be ported before it can run on Cloudflare Pages. Set `STRIPE_SECRET_KEY`
-  in Netlify's environment variables, never in this repository. Use a test key first.
-  Prices are read on the server from `site.config.mjs`. Sales tax is not calculated;
-  check whether you must collect it, and turn on Stripe Tax if so.
+- `checkout: 'stripe'`: Stripe's hosted payment page, opened by `functions/api/checkout.js`.
+
+To switch on Stripe:
+
+1. In Stripe, create a secret key whose only permission is Checkout Sessions: Write.
+   Use a sandbox key (`rk_test_`) first.
+2. In Cloudflare Pages, add it as an encrypted secret named `STRIPE_SECRET_KEY`.
+   Never put a key in this repository.
+3. Set `checkout: 'stripe'` and push. A new deployment is needed to pick up the key.
+
+A draft site accepts only test keys, and a live site accepts only live keys, so the
+key must be swapped when `draft` becomes `false`.
+
+Prices come from `site.config.mjs` on the server, never from the browser. Orders are
+packed from the Payments list in the Stripe dashboard: ship only payments marked
+Succeeded. Anything automatic after payment, such as sending an email or counting
+stock, needs a Stripe webhook, which this site does not have. Sales tax is not
+calculated; check whether you must collect it before going live.
