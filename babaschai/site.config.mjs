@@ -15,7 +15,7 @@ export default {
 
   // 'instagram': the cart copies the order and opens a DM. No setup needed.
   // 'stripe': card payments. Needs STRIPE_SECRET_KEY in Cloudflare Pages.
-  checkout: 'instagram',
+  checkout: 'stripe',
 
   // Amounts are in US cents.
   shipping: {

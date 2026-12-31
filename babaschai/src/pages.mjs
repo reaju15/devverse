@@ -316,7 +316,7 @@ ${graph.length ? `<script type="application/ld+json">${json({ '@context': 'https
 </head>
 <body data-page="${page.page ?? ''}">
 <a class="skip" href="#main">Skip to content</a>
-${c.draft ? '<div class="notice"><p>Preview site. The packet artwork and directions are samples.</p></div>' : ''}
+${c.draft ? `<div class="notice"><p>Preview site. The packet artwork and directions are samples.${c.checkout === 'stripe' ? ' Card payments are in test mode, so orders placed here will not ship.' : ''}</p></div>` : ''}
 <header>
   <a class="logo" href="index.html">${esc(c.brand)}</a>
   <nav aria-label="Main">${link('index.html#shop', 'Shop')}${link('how-to-make-chai.html', 'Make chai')}${link('faq.html', 'Questions')}</nav>
