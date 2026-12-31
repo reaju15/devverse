@@ -9,7 +9,7 @@ export default {
   draft: true,
 
   brand: "Baba's Chai CT", // CONFIRM (inferred from the Instagram handle)
-  siteUrl: null, // e.g. 'https://www.example.com', no trailing slash
+  siteUrl: 'https://babaschaict.com', // no trailing slash
   email: null, // customer-facing address
   instagram: 'babaschaict',
 
