@@ -1,0 +1,11 @@
+{
+  "name": "babas-chai",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && npx serve dist",
+    "test": "node --test"
+  }
+}
